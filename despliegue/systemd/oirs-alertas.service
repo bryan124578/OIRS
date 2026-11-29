@@ -1,0 +1,18 @@
+[Unit]
+Description=OIRS: generar alertas internas de plazo
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=oirs
+Group=oirs
+WorkingDirectory=/srv/oirs
+EnvironmentFile=/etc/oirs/oirs.env
+ExecStart=/srv/oirs/.venv/bin/python /srv/oirs/manage.py generar_alertas_plazo
+ExecStart=/srv/oirs/.venv/bin/python /srv/oirs/manage.py enviar_avisos_oirs
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true

@@ -1,0 +1,11 @@
+OIRS · Departamento de Salud Municipal de Padre Las Casas
+
+Recibimos tu solicitud.
+
+Folio: {{ folio }}
+Código privado de seguimiento: {{ codigo }}
+Fecha de registro: {{ fecha }} (hora de Santiago)
+Establecimiento: {{ establecimiento }}
+Estado inicial: {{ estado }}
+
+Entra al sistema OIRS, abre Seguimiento e ingresa el folio y el código privado. Conserva ambos datos y evita compartir este correo.

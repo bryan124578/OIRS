@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cuentas OIRS</title>{% include "oirs_estilos.html" %}</head>
+<body><main class="panel page active">
+  <a href="{% url 'inicio' %}">Volver a OIRS</a>
+  <h1>Cuentas OIRS</h1>
+  <h2>{% if cuenta %}Editar cuenta{% else %}Crear cuenta{% endif %}</h2>
+  <form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn btn-primary">Guardar</button>
+  {% if cuenta %}<a href="{% url 'cuentas_oirs' %}">Cancelar</a>{% endif %}</form>
+  <h2>Cuentas gestionables</h2>
+  <ul>{% for persona in registros %}<li>{{ persona.username }}{% if not persona.is_active %} · Inactiva{% endif %} · <a href="{% url 'editar_cuenta_oirs' persona.pk %}">Editar</a></li>{% empty %}<li>Sin cuentas.</li>{% endfor %}</ul>
+</main></body></html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ titulo }} | OIRS</title>
+  {% include "oirs_estilos.html" %}
+</head>
+<body>
+  <header><div class="brand"><strong>OIRS · Salud Municipal Padre Las Casas</strong></div></header>
+  <main class="panel page active">
+    <a href="{% url 'inicio' %}">Volver a OIRS</a>
+    <h2>{{ titulo }}</h2>
+    {% if formulario %}
+    <form method="post">
+      {% csrf_token %}
+      <h3>{% if objeto %}Editar registro{% else %}Agregar registro{% endif %}</h3>
+      {{ formulario.as_p }}
+      {% if tipo == "feriados" %}<label><input name="confirmar_recalculo" type="checkbox"> Confirmo que cambiar fechas de feriados puede recalcular expedientes anteriores.</label>{% endif %}
+      <button type="submit" class="btn btn-primary">Guardar</button>
+      {% if objeto %}<a href="{% url 'catalogo_oirs' tipo %}">Cancelar</a>{% endif %}
+    </form>
+    {% endif %}
+    <ul>
+    {% for registro in registros %}
+      <li>{{ registro }}{% if tipo == "establecimientos" and not registro.activo %} · Inactivo{% endif %}
+      {% if puede_editar %}<a href="{% url 'editar_catalogo_oirs' tipo registro.pk %}">Editar</a>{% endif %}</li>
+    {% empty %}<li>Sin registros.</li>{% endfor %}
+    </ul>
+  </main>
+</body>
+</html>

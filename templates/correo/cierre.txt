@@ -1,0 +1,5 @@
+OIRS · Departamento de Salud Municipal de Padre Las Casas
+
+El equipo OIRS registró el cierre de tu solicitud con folio {{ folio }}.
+
+Puedes revisar el estado en Seguimiento de OIRS con el folio y el código privado. Para consultas adicionales, utiliza el canal acordado con el equipo.

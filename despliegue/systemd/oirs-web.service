@@ -1,0 +1,20 @@
+[Unit]
+Description=OIRS: Django mediante Gunicorn
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=oirs
+Group=oirs
+WorkingDirectory=/srv/oirs
+EnvironmentFile=/etc/oirs/oirs.env
+ExecStart=/srv/oirs/.venv/bin/gunicorn --bind 127.0.0.1:8000 --forwarded-allow-ips 127.0.0.1 config.wsgi:application
+Restart=on-failure
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target

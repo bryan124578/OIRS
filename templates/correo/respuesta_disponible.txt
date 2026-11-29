@@ -1,0 +1,5 @@
+OIRS · Departamento de Salud Municipal de Padre Las Casas
+
+Hay una respuesta aprobada para el folio {{ folio }}.
+
+Consulta su disponibilidad mediante el canal acordado con el equipo OIRS. Si la respuesta se publicó en línea, utiliza el folio y el código privado que recibiste al registrar la solicitud.

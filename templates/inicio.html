@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>DSM Padre Las Casas - Gestión</title>
+</head>
+<body>
+    <h1>DSM Padre Las Casas</h1>
+    <p>Total requerimientos: {{ total_requerimientos }} | Pendientes: {{ pendientes_count }} | Promedio satisfacción: {{ promedio_satisfaccion|default:"Sin datos" }}</p>
+
+    <p>
+        <a href="{% url 'crear_requerimiento' %}">Nuevo requerimiento</a> |
+        <a href="{% url 'registrar_encuesta' %}">Registrar encuesta</a> |
+        <a href="/admin/">Panel Admin</a>
+    </p>
+
+    <h2>Requerimientos</h2>
+    <table border="1" cellpadding="6">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Asunto</th>
+                <th>Ciudadano</th>
+                <th>RUT</th>
+                <th>Establecimiento</th>
+                <th>Estado</th>
+                <th>Encuesta</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for req in requerimientos %}
+            <tr>
+                <td>#{{ req.id }}</td>
+                <td>{{ req.asunto }}</td>
+                <td>{{ req.nombre_ciudadano }}</td>
+                <td>{{ req.rut_ciudadano }}</td>
+                <td>{{ req.establecimiento }}</td>
+                <td>{{ req.get_estado_display }}</td>
+                <td><a href="{% url 'registrar_encuesta_requerimiento' req.id %}">Evaluar</a></td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7">No hay requerimientos registrados todavía.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

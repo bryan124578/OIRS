@@ -1,0 +1,10 @@
+[Unit]
+Description=OIRS: programar alertas internas de plazo
+
+[Timer]
+OnCalendar=*-*-* 08:00:00 America/Santiago
+Persistent=true
+Unit=oirs-alertas.service
+
+[Install]
+WantedBy=timers.target

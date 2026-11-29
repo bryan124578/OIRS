@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Plazos OIRS</title>{% include "oirs_estilos.html" %}</head>
+<body><main class="panel page active">
+  <a href="{% url 'inicio' %}">Volver a OIRS</a>
+  <h1>Parámetros de plazo</h1>
+  <p>Cada versión se aplica a las solicitudes creadas a partir de su incorporación. Los criterios están pendientes de validación institucional.</p>
+  {% if formulario %}<form method="post">{% csrf_token %}{{ formulario.as_p }}<button class="btn btn-primary">Registrar versión</button></form>{% endif %}
+  <h2>Versiones registradas</h2>
+  <ul>{% for politica in politicas %}<li>{{ politica.vigente_desde|date:"d-m-Y H:i:s" }} · {{ politica.dias_habiles }} días hábiles · Umbral {{ politica.umbral }} · {{ politica.motivo }}</li>{% empty %}<li>Se aplica la configuración inicial.</li>{% endfor %}</ul>
+</main></body></html>

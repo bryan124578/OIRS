@@ -1,0 +1,10 @@
+<div class="row">
+  <div class="field"><label for="{{ prefijo }}-sede">Establecimiento</label><select id="{{ prefijo }}-sede" data-filtro="establecimiento"><option value="">Todos</option>{% for valor in sedes_filtro %}<option>{{ valor }}</option>{% endfor %}</select></div>
+  <div class="field"><label for="{{ prefijo }}-desde">Desde</label><input id="{{ prefijo }}-desde" data-filtro="desde" type="date"></div>
+  <div class="field"><label for="{{ prefijo }}-hasta">Hasta</label><input id="{{ prefijo }}-hasta" data-filtro="hasta" type="date"></div>
+  <div class="field"><label for="{{ prefijo }}-tipo">Tipo de solicitud</label><select id="{{ prefijo }}-tipo" data-filtro="tipo"><option value="">Todos</option>{% for valor in tipos_solicitud %}<option>{{ valor }}</option>{% endfor %}</select></div>
+  <div class="field"><label for="{{ prefijo }}-categoria">Categoría</label><select id="{{ prefijo }}-categoria" data-filtro="categoria"><option value="">Todas</option>{% for valor in categorias_filtro %}<option>{{ valor }}</option>{% endfor %}</select></div>
+  <div class="field"><label for="{{ prefijo }}-estado">Estado</label><select id="{{ prefijo }}-estado" data-filtro="estado"><option value="">Todos</option>{% for codigo, etiqueta in estados_agrupados %}<option value="{{ codigo }}">{{ etiqueta }} (agrupado)</option>{% endfor %}{% for codigo, etiqueta in etapas %}<option value="{{ codigo }}">{{ etiqueta }}</option>{% endfor %}</select></div>
+  <div class="field"><label for="{{ prefijo }}-responsable">Responsable</label><select id="{{ prefijo }}-responsable" data-filtro="responsable"><option value="">Todos</option><option value="sin_asignar">Sin asignar</option>{% for id, nombre in responsables_filtro %}<option value="{{ id }}">{{ nombre }}</option>{% endfor %}</select></div>
+  <div class="field"><label for="{{ prefijo }}-plazo">Situación del plazo</label><select id="{{ prefijo }}-plazo" data-filtro="situacion_plazo"><option value="">Todas</option>{% for codigo, etiqueta in situaciones_plazo %}<option value="{{ codigo }}">{{ etiqueta }}</option>{% endfor %}</select></div>
+</div>

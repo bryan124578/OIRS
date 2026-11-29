@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iniciar sesión | OIRS Padre Las Casas</title>
+  {% include "oirs_estilos.html" %}
+</head>
+<body>
+  <header>
+    <div class="brand"><div class="logo" aria-hidden="true">DSM</div><div><h1>Salud Municipal Padre Las Casas</h1><p>Sistema de satisfacción y requerimientos de usuarios</p></div></div>
+  </header>
+  <main class="panel page active" style="max-width:480px;margin:32px auto">
+    <h2>Iniciar sesión en OIRS</h2>
+    <form method="post" action="{% url 'oirs_auth:acceso' %}">
+      {% csrf_token %}
+      {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+      {% if form.errors %}<div class="error" role="alert">No se pudo iniciar sesión. Comprueba tu nombre de usuario y contraseña.</div>{% endif %}
+      <div class="field">
+        <label for="{{ form.username.id_for_label }}">Nombre de usuario</label>
+        {{ form.username }}
+      </div>
+      <div class="field">
+        <label for="{{ form.password.id_for_label }}">Contraseña</label>
+        {{ form.password }}
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" type="submit">Iniciar sesión</button>
+        <a class="btn btn-secondary" href="{% url 'inicio' %}">Volver a la portada</a>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

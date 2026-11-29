@@ -1,0 +1,7 @@
+OIRS · Departamento de Salud Municipal de Padre Las Casas
+
+Tienes un aviso de gestión en OIRS.
+
+Evento: {{ evento }}
+
+Inicia sesión en OIRS y abre Notificaciones para revisar las acciones pendientes.

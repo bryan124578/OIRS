@@ -1,0 +1,5 @@
+OIRS · Departamento de Salud Municipal de Padre Las Casas
+
+Tu código para verificar el correo es {{ codigo }}. Es válido durante 10 minutos.
+
+Introdúcelo en el formulario OIRS. Si no solicitaste esta verificación, puedes ignorar este mensaje.
